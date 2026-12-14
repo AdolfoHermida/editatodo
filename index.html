@@ -2806,5 +2806,11 @@ document.querySelectorAll('.et-reelvivo').forEach(function(t){
   };}
 })();
 </script>
+<script>
+(function(){function playAll(){document.querySelectorAll('video[autoplay]').forEach(function(v){v.muted=true;v.playsInline=true;var p=v.play();if(p)p.catch(function(){});});}
+if(document.readyState==='complete')playAll();else window.addEventListener('load',playAll);
+document.addEventListener('click',playAll,{once:true});
+setInterval(playAll,3000);})();
+</script>
 </body>
 </html>
