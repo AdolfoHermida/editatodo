@@ -21,7 +21,7 @@
       // Producto del upsell en GHL (embudo de Instagram, 17$)
       ghlProductId: '6b172da11022dad7de4cad60',
       stripeProductId: 'prod_VlhStEj2Ii7E4u',
-      urlGraciasConBump: 'https://elcirculointimo.com/gracias-masterclass',
+      urlGraciasConBump: 'https://elcirculointimo.com/gracias-masterclass', // destino tras pagar el upsell
       urlComprarBump: 'https://elcirculointimo.com/checkout-masterclass-27',
       urlNoGraciasAccesos: 'https://elcirculointimo.com/gracias-editatodo'
     };
@@ -56,8 +56,17 @@
     <span class="block text-3xl sm:text-5xl mt-5">cuando tienes el <span class="mint">Reel/Story perfecto</span><br class="hidden sm:block" /> para cada ocasión.</span>
   </h1>
 
-  <p class="text-lg sm:text-xl text-slate-200 leading-[1.85] max-w-2xl mx-auto mb-10">
-    Vimos que no añadiste el embudo de Instagram en el checkout. Las cuentas grandes ya no tienen ventaja por el algoritmo (ya no importan los seguidores), y aún así siguen ganando el juego. Por <strong class="gold font-extrabold">17$ más</strong>, que no es dinero, te contamos cómo hacerlo con EditaTodo.
+  <div class="max-w-2xl mx-auto mb-12">
+    <p class="font-display font-black text-2xl sm:text-4xl text-white leading-tight mb-5">Esta es tu <span class="gold glow">ÚLTIMA OPORTUNIDAD</span></p>
+    <p class="text-lg sm:text-xl text-slate-300 leading-[1.8] mb-8">Tienes solo <strong class="text-white">5 minutos</strong> para añadirlo. Cuando el contador llegue a cero, esta página desaparece y no podrás volverlo a comprar.</p>
+    <div class="inline-flex flex-col items-center rounded-3xl bg-[#0A1730] border-2 border-[#FFD43B]/60 px-10 py-6">
+      <span class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">La oferta caduca en</span>
+      <span id="timer-big" class="font-display font-black text-6xl sm:text-7xl gold glow tabular-nums leading-none">05:00</span>
+    </div>
+  </div>
+  <p class="text-lg sm:text-xl text-slate-200 leading-[1.85] max-w-2xl mx-auto mb-12">
+    Las cuentas grandes ya no tienen ventaja por el algoritmo (ya no importan los seguidores), y aún así siguen ganando el juego.<br /><br />
+    Por <strong class="gold font-extrabold">17$ más</strong>, que no es dinero, te contamos cómo hacerlo con EditaTodo.
   </p>
 
   <div class="text-left rounded-3xl bg-[#0A1730] border-2 border-dashed border-[#FFD43B]/70 p-6 sm:p-10 max-w-2xl mx-auto">
@@ -132,7 +141,7 @@
       var diff=Math.max(0,Math.ceil(left/1000));
       var t=String(Math.floor(diff/60)).padStart(2,'0')+':'+String(diff%60).padStart(2,'0');
       document.getElementById('timer').textContent=t;
-      document.getElementById('timer2').textContent=t;
+      document.getElementById('timer2').textContent=t;var tb=document.getElementById('timer-big');if(tb)tb.textContent=t;
       if(left<=0){clearInterval(iv);expireAndRedirect();}
     }
   }
