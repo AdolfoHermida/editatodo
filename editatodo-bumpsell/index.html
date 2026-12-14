@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Última oportunidad · El embudo de Instagram — EditaTodo</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Inter',sans-serif;background:#050B1A;color:#fff}
+  .font-display{font-family:'Plus Jakarta Sans',sans-serif}
+  .gold{color:#FFD43B}.mint{color:#5EEAD4}
+  .glow{text-shadow:0 0 32px rgba(255,212,59,.45)}
+  .btn-gold{background:linear-gradient(180deg,#FFE066,#FFD43B);color:#050B1A;box-shadow:0 10px 40px rgba(255,212,59,.35)}
+  .btn-gold:hover{filter:brightness(1.06)}
+  @keyframes pulse-soft{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+  .pulse{animation:pulse-soft 1.6s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="sticky top-0 z-40 bg-[#FFD43B] text-[#050B1A] text-center font-display font-black text-sm sm:text-base py-3 px-4">
+  PAGO CONFIRMADO · TU LICENCIA YA ESTÁ LISTA · ESTA OFERTA CADUCA EN <span id="timer" class="tabular-nums">05:00</span>
+</div>
+
+<main class="max-w-3xl mx-auto px-4 sm:px-8 py-12 sm:py-20 text-center">
+  <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest mint mb-6">Paso 2 de 2 · Última oportunidad</p>
+  <p class="font-display font-black text-2xl sm:text-3xl mb-4">⚡ ESPERA UN SEGUNDO</p>
+  <h1 class="font-display font-black tracking-tight leading-[1.12] mb-10">
+    <span class="block text-3xl sm:text-5xl">Hacer crecer tu Instagram es</span>
+    <span class="block text-4xl sm:text-6xl gold glow my-2">infinitamente más fácil,</span>
+    <span class="block text-2xl sm:text-4xl text-slate-300">divertido y lucrativo</span>
+    <span class="block text-3xl sm:text-5xl mt-5">cuando tienes el <span class="mint">Reel/Story perfecto</span><br class="hidden sm:block" /> para cada ocasión.</span>
+  </h1>
+
+  <p class="text-lg sm:text-xl text-slate-200 leading-[1.85] max-w-2xl mx-auto mb-10">
+    Vimos que no añadiste el embudo de Instagram en el checkout. Las cuentas grandes ya no tienen ventaja por el algoritmo (ya no importan los seguidores), y aún así siguen ganando el juego. Por <strong class="gold font-extrabold">17$ más</strong>, que no es dinero, te contamos cómo hacerlo con EditaTodo.
+  </p>
+
+  <div class="text-left rounded-3xl bg-[#0A1730] border-2 border-dashed border-[#FFD43B]/70 p-6 sm:p-10 max-w-2xl mx-auto">
+    <p class="font-display font-black text-xl sm:text-2xl leading-snug mb-6">El embudo de Instagram para crecer y vender sin pagar anuncios <span class="gold">(8 Masterclasses incluidas)</span></p>
+    <p class="text-base sm:text-lg text-slate-200 leading-[1.8] mb-5"><strong class="text-white">No nos guardamos nada:</strong> esto es el embudo de Instagram entero de la A a la Z. EditaTodo te edita los videos; esto te dice qué publicar para vender con orgánico, sin pagar anuncios:</p>
+    <ul class="space-y-3 text-base sm:text-lg text-slate-100">
+      <li>✓ Cuándo funciona el funnel de Instagram (y para qué negocios no)</li>
+      <li>✓ Contenido amplio vs de nicho</li>
+      <li>✓ Guionización vs clipeo</li>
+      <li>✓ Tu perfil convertido en una landing que vende, con sus historias destacadas</li>
+      <li>✓ Reels de prueba</li>
+      <li>✓ Secuencias de stories ya predefinidas para vender</li>
+      <li>✓ Estructuras de hooks y de reels</li>
+      <li>✓ Cuándo publicar</li>
+    </ul>
+    <p class="font-display font-extrabold gold text-lg sm:text-xl mt-7">No podrás volverlo a comprar si no lo compras ahora.</p>
+  </div>
+
+  <div class="mt-12">
+    <a href="https://elcirculointimo.com/editatodo-checkout?bump=1" class="btn-gold pulse inline-block w-full sm:w-auto sm:min-w-[520px] px-8 sm:px-10 py-5 rounded-2xl font-display font-black text-base sm:text-xl tracking-tight">SÍ, AÑADIR EL EMBUDO DE INSTAGRAM POR 17$ →</a>
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-300">
+      <span>✓ Pago único</span><span>✓ 8 Masterclasses</span><span>✓ Acceso inmediato</span><span>✓ Garantía 7 días</span>
+    </div>
+    <p class="mt-6 text-sm text-slate-400">Quedan <span id="timer2" class="gold font-bold tabular-nums">05:00</span> para decidir. Después, esta pantalla desaparece para siempre.</p>
+    <a href="#" class="inline-block mt-8 text-sm text-slate-500 underline underline-offset-4 hover:text-slate-300">No gracias, no quiero el embudo de Instagram. Entiendo que al salir pierdo esta oportunidad para siempre y prefiero ir directamente a mis accesos de EditaTodo →</a>
+  </div>
+</main>
+
+<footer class="border-t border-white/10 py-10 px-4 text-center text-xs sm:text-sm text-slate-500">
+  EL CÍRCULO ÍNTIMO · EditaTodo<br />Tu licencia de EditaTodo ya está asegurada en tu correo electrónico.
+</footer>
+
+<script>
+(function(){
+  var end=Date.now()+5*60*1000;
+  function tick(){
+    var left=Math.max(0,end-Date.now());
+    var m=String(Math.floor(left/60000)).padStart(2,'0');
+    var s=String(Math.floor(left%60000/1000)).padStart(2,'0');
+    document.getElementById('timer').textContent=m+':'+s;
+    document.getElementById('timer2').textContent=m+':'+s;
+    if(left>0)setTimeout(tick,250);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
