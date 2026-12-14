@@ -18,6 +18,9 @@
 </style>
 <script>
     window.ET_OTO_CONFIG = {
+      // Producto del upsell en GHL (embudo de Instagram, 17$)
+      ghlProductId: '6b172da11022dad7de4cad60',
+      stripeProductId: 'prod_VlhStEj2Ii7E4u',
       urlGraciasConBump: 'https://elcirculointimo.com/gracias-masterclass',
       urlComprarBump: 'https://elcirculointimo.com/checkout-masterclass-27',
       urlNoGraciasAccesos: 'https://elcirculointimo.com/gracias-editatodo'
@@ -81,7 +84,7 @@
     <p class="mt-6 text-sm text-slate-400">Quedan <span id="timer2" class="gold font-bold tabular-nums">05:00</span> para decidir. Después, esta pantalla desaparece para siempre.</p>
     <button type="button" onclick="declineUpsell()" class="inline-block mt-8 text-sm text-slate-500 underline underline-offset-4 hover:text-slate-300">No gracias, no quiero el embudo de Instagram. Entiendo que al salir pierdo esta oportunidad para siempre y prefiero ir directamente a mis accesos de EditaTodo →</button>
   </div>
-<div class="ghl-one-click-trigger" style="display:none"></div>
+<div class="ghl-one-click-trigger" data-ghl-product-id="6b172da11022dad7de4cad60" data-stripe-product-id="prod_VlhStEj2Ii7E4u" style="display:none"></div>
 </main>
 
 <footer class="border-t border-white/10 py-10 px-4 text-center text-xs sm:text-sm text-slate-500">
