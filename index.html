@@ -2798,6 +2798,8 @@ document.querySelectorAll('.et-reelvivo').forEach(function(t){
   function cookie(n){var m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)'));return m?decodeURIComponent(m[2]):'';}
   var orig=window.openCheckoutModal;
   if(orig){window.openCheckoutModal=function(forceBump){
+    if(sessionStorage.getItem('et_atc_sent'))return orig(forceBump);
+    sessionStorage.setItem('et_atc_sent','1');
     var eventId='atc-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
     var params={content_ids:['editatodo-lifetime'],content_type:'product',value:27,currency:'USD'};
     if(window.fbq)fbq('track','AddToCart',params,{eventID:eventId});
