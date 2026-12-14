@@ -16,6 +16,27 @@
   @keyframes pulse-soft{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
   .pulse{animation:pulse-soft 1.6s ease-in-out infinite}
 </style>
+<script>
+    window.ET_OTO_CONFIG = {
+      urlGraciasConBump: 'https://elcirculointimo.com/gracias-masterclass',
+      urlComprarBump: 'https://elcirculointimo.com/checkout-masterclass-27',
+      urlNoGraciasAccesos: 'https://elcirculointimo.com/gracias-editatodo'
+    };
+    (function () {
+      var STORAGE_KEY = 'et_order_bump_state';
+      var MAX_AGE_MS = 30 * 60 * 1000;
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        localStorage.removeItem(STORAGE_KEY);
+        if (data && data.selected === true && (Date.now() - data.ts) < MAX_AGE_MS) {
+          document.documentElement.style.visibility = 'hidden';
+          window.location.replace(window.ET_OTO_CONFIG.urlGraciasConBump);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 <div class="sticky top-0 z-40 bg-[#FFD43B] text-[#050B1A] text-center font-display font-black text-sm sm:text-base py-3 px-4">
@@ -53,13 +74,14 @@
   </div>
 
   <div class="mt-12">
-    <a href="https://elcirculointimo.com/editatodo-checkout?bump=1" class="btn-gold pulse inline-block w-full sm:w-auto sm:min-w-[520px] px-8 sm:px-10 py-5 rounded-2xl font-display font-black text-base sm:text-xl tracking-tight">SÍ, AÑADIR EL EMBUDO DE INSTAGRAM POR 17$ →</a>
+    <button type="button" onclick="acceptUpsell()" class="btn-gold pulse inline-block w-full sm:w-auto sm:min-w-[520px] px-8 sm:px-10 py-5 rounded-2xl font-display font-black text-base sm:text-xl tracking-tight">SÍ, AÑADIR EL EMBUDO DE INSTAGRAM POR 17$ →</button>
     <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-300">
       <span>✓ Pago único</span><span>✓ 8 Masterclasses</span><span>✓ Acceso inmediato</span><span>✓ Garantía 7 días</span>
     </div>
     <p class="mt-6 text-sm text-slate-400">Quedan <span id="timer2" class="gold font-bold tabular-nums">05:00</span> para decidir. Después, esta pantalla desaparece para siempre.</p>
-    <a href="#" class="inline-block mt-8 text-sm text-slate-500 underline underline-offset-4 hover:text-slate-300">No gracias, no quiero el embudo de Instagram. Entiendo que al salir pierdo esta oportunidad para siempre y prefiero ir directamente a mis accesos de EditaTodo →</a>
+    <button type="button" onclick="declineUpsell()" class="inline-block mt-8 text-sm text-slate-500 underline underline-offset-4 hover:text-slate-300">No gracias, no quiero el embudo de Instagram. Entiendo que al salir pierdo esta oportunidad para siempre y prefiero ir directamente a mis accesos de EditaTodo →</button>
   </div>
+<div class="ghl-one-click-trigger" style="display:none"></div>
 </main>
 
 <footer class="border-t border-white/10 py-10 px-4 text-center text-xs sm:text-sm text-slate-500">
@@ -68,16 +90,51 @@
 
 <script>
 (function(){
-  var end=Date.now()+5*60*1000;
-  function tick(){
-    var left=Math.max(0,end-Date.now());
-    var m=String(Math.floor(left/60000)).padStart(2,'0');
-    var s=String(Math.floor(left%60000/1000)).padStart(2,'0');
-    document.getElementById('timer').textContent=m+':'+s;
-    document.getElementById('timer2').textContent=m+':'+s;
-    if(left>0)setTimeout(tick,250);
+  var OTO_STORAGE_KEY='et_oto_deadline_v1';
+  var OTO_DURATION_MS=5*60*1000;
+  var isOfferExpired=false,isPurchasing=false;
+  function buildRedirectUrl(baseUrl){
+    var target=new URL(baseUrl);
+    new URLSearchParams(window.location.search).forEach(function(v,k){target.searchParams.set(k,v);});
+    return target.toString();
   }
-  tick();
+  function expireAndRedirect(){
+    if(isPurchasing)return;
+    isOfferExpired=true;
+    var btn=document.querySelector('button[onclick="acceptUpsell()"]');
+    if(btn){btn.disabled=true;btn.style.opacity='0.5';btn.style.pointerEvents='none';btn.textContent='OFERTA CADUCADA · REDIRIGIENDO A TUS ACCESOS...';}
+    window.location.replace(buildRedirectUrl(window.ET_OTO_CONFIG.urlNoGraciasAccesos));
+  }
+  window.acceptUpsell=function(){
+    var deadline=null;
+    try{deadline=parseInt(localStorage.getItem(OTO_STORAGE_KEY),10);}catch(e){}
+    if(isOfferExpired||(deadline&&Date.now()>=deadline)){expireAndRedirect();return;}
+    isPurchasing=true;
+    var ghlBtn=document.querySelector('.ghl-one-click-trigger button, .ghl-one-click-trigger a, button.ghl-one-click-trigger, a.ghl-one-click-trigger');
+    if(ghlBtn&&ghlBtn.offsetParent!==null){ghlBtn.click();return;}
+    window.location.href=buildRedirectUrl(window.ET_OTO_CONFIG.urlComprarBump);
+  };
+  window.declineUpsell=function(){
+    window.location.replace(buildRedirectUrl(window.ET_OTO_CONFIG.urlNoGraciasAccesos));
+  };
+  function start(){
+    var deadline=null;
+    try{
+      deadline=parseInt(localStorage.getItem(OTO_STORAGE_KEY),10);
+      if(!deadline||isNaN(deadline)){deadline=Date.now()+OTO_DURATION_MS;localStorage.setItem(OTO_STORAGE_KEY,String(deadline));}
+    }catch(e){deadline=Date.now()+OTO_DURATION_MS;}
+    var iv=setInterval(tick,500);tick();
+    function tick(){
+      var left=deadline-Date.now();
+      var diff=Math.max(0,Math.ceil(left/1000));
+      var t=String(Math.floor(diff/60)).padStart(2,'0')+':'+String(diff%60).padStart(2,'0');
+      document.getElementById('timer').textContent=t;
+      document.getElementById('timer2').textContent=t;
+      if(left<=0){clearInterval(iv);expireAndRedirect();}
+    }
+  }
+  if(document.readyState==='complete')start();
+  else window.addEventListener('load',start,{once:true});
 })();
 </script>
 </body>
