@@ -733,6 +733,12 @@
 .mockup-integrado{position:relative;z-index:1;width:100%;display:block;
  filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
 </style>
+<style id="mockup-espectacular">
+@keyframes mockup-float{0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}50%{transform:translateY(-14px) rotate(1deg) scale(1.02)}}
+@keyframes mockup-glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+.mockup-wrap::before{animation:mockup-glow 3.2s ease-in-out infinite;background:radial-gradient(ellipse at center,rgba(255,212,59,.55),rgba(94,234,212,.35) 45%,transparent 72%)}
+.mockup-integrado{animation:mockup-float 5s ease-in-out infinite;filter:drop-shadow(0 35px 70px rgba(0,0,0,.65)) drop-shadow(0 0 45px rgba(255,212,59,.35))}
+</style>
 </head>
 <body>
 <div class="bg-grid-subtle antialiased selection:bg-gold-vivid selection:text-navy-950">
