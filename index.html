@@ -2800,7 +2800,7 @@ document.querySelectorAll('.et-reelvivo').forEach(function(t){
     var eventId='atc-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
     var params={content_ids:['editatodo-lifetime'],content_type:'product',value:27,currency:'USD'};
     if(window.fbq)fbq('track','AddToCart',params,{eventID:eventId});
-    if(ENDPOINT){var payload=JSON.stringify({event_name:'AddToCart',event_id:eventId,event_time:Math.floor(Date.now()/1000),event_source_url:location.href,action_source:'website',fbp:cookie('_fbp'),fbc:cookie('_fbc'),custom_data:params});
+    if(ENDPOINT){var payload=JSON.stringify({email:'eventos-meta@elcirculointimo.com',first_name:'Meta Eventos EditaTodo',event_name:'AddToCart',event_id:eventId,event_time:Math.floor(Date.now()/1000),event_source_url:location.href,action_source:'website',fbp:cookie('_fbp'),fbc:cookie('_fbc'),custom_data:params});
       if(navigator.sendBeacon)navigator.sendBeacon(ENDPOINT,new Blob([payload],{type:'application/json'}));
       else fetch(ENDPOINT,{method:'POST',body:payload,keepalive:true,headers:{'Content-Type':'application/json'}});}
     return orig(forceBump);
