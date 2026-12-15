@@ -40,6 +40,10 @@
       } catch (e) {}
     })();
   </script>
+<style>
+/* Oculta el botón nativo 1-Click Upsell de GHL, escondido justo debajo del HTML */
+.ghl-one-click-trigger{position:absolute !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none !important;overflow:hidden !important;}
+</style>
 </head>
 <body>
 <div class="sticky top-0 z-40 bg-[#FFD43B] text-[#050B1A] text-center font-display font-black text-sm sm:text-base py-3 px-4">
@@ -94,7 +98,6 @@
     <p class="mt-6 text-sm text-slate-400">Quedan <span id="timer2" class="gold font-bold tabular-nums">05:00</span> para decidir. Después, esta pantalla desaparece para siempre.</p>
     <button type="button" onclick="declineUpsell()" class="inline-block mt-8 text-sm text-slate-500 underline underline-offset-4 hover:text-slate-300">No gracias, no quiero el embudo de Instagram. Entiendo que al salir pierdo esta oportunidad para siempre y prefiero seguir sin él →</button>
   </div>
-<div class="ghl-one-click-trigger" data-ghl-product-id="6b172da11022dad7de4cad60" data-stripe-product-id="prod_VlhStEj2Ii7E4u" style="display:none"></div>
 </main>
 
 <footer class="border-t border-white/10 py-10 px-4 text-center text-xs sm:text-sm text-slate-500">
@@ -123,10 +126,7 @@
     try{deadline=parseInt(localStorage.getItem(OTO_STORAGE_KEY),10);}catch(e){}
     if(isOfferExpired||(deadline&&Date.now()>=deadline)){expireAndRedirect();return;}
     isPurchasing=true;
-    // Botón nativo one-click de GHL, escondido: se dispara desde nuestro botón aunque esté oculto
-    var sels=['.ghl-one-click-trigger button','.ghl-one-click-trigger a','button.ghl-one-click-trigger','a.ghl-one-click-trigger','[class*="one-click"] button','[class*="one-click"] a','button[class*="one-click"]','a[class*="one-click"]','[data-ghl-one-click]','[id*="one-click"] button'];
-    var ghlBtn=null;
-    for(var i=0;i<sels.length&&!ghlBtn;i++){var c=document.querySelectorAll(sels[i]);for(var j=0;j<c.length;j++){if(!c[j].closest('main')||c[j].getAttribute('onclick')!=='acceptUpsell()'){ghlBtn=c[j];break;}}}
+    var ghlBtn=document.querySelector('.ghl-one-click-trigger button, .ghl-one-click-trigger a, button.ghl-one-click-trigger, a.ghl-one-click-trigger');
     if(ghlBtn){ghlBtn.click();return;}
     window.location.href=buildRedirectUrl(window.ET_OTO_CONFIG.urlComprarBump);
   };
