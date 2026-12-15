@@ -23,7 +23,7 @@
       stripeProductId: 'prod_VlhStEj2Ii7E4u',
       urlGraciasConBump: 'https://elcirculointimo.com/gracias-masterclass', // destino tras pagar el upsell
       urlComprarBump: 'https://elcirculointimo.com/checkout-masterclass-27',
-      urlNoGraciasAccesos: 'https://elcirculointimo.com/gracias-editatodo'
+      urlNoGraciasAccesos: 'https://elcirculointimo.com/gracias-masterclass' // compren o no, siempre a agendar llamada
     };
     (function () {
       var STORAGE_KEY = 'et_order_bump_state';
@@ -92,7 +92,7 @@
       <span>✓ Pago único</span><span>✓ 8 Masterclasses</span><span>✓ Acceso inmediato</span><span>✓ Garantía 7 días</span>
     </div>
     <p class="mt-6 text-sm text-slate-400">Quedan <span id="timer2" class="gold font-bold tabular-nums">05:00</span> para decidir. Después, esta pantalla desaparece para siempre.</p>
-    <button type="button" onclick="declineUpsell()" class="inline-block mt-8 text-sm text-slate-500 underline underline-offset-4 hover:text-slate-300">No gracias, no quiero el embudo de Instagram. Entiendo que al salir pierdo esta oportunidad para siempre y prefiero ir directamente a mis accesos de EditaTodo →</button>
+    <button type="button" onclick="declineUpsell()" class="inline-block mt-8 text-sm text-slate-500 underline underline-offset-4 hover:text-slate-300">No gracias, no quiero el embudo de Instagram. Entiendo que al salir pierdo esta oportunidad para siempre y prefiero seguir sin él →</button>
   </div>
 <div class="ghl-one-click-trigger" data-ghl-product-id="6b172da11022dad7de4cad60" data-stripe-product-id="prod_VlhStEj2Ii7E4u" style="display:none"></div>
 </main>
@@ -115,7 +115,7 @@
     if(isPurchasing)return;
     isOfferExpired=true;
     var btn=document.querySelector('button[onclick="acceptUpsell()"]');
-    if(btn){btn.disabled=true;btn.style.opacity='0.5';btn.style.pointerEvents='none';btn.textContent='OFERTA CADUCADA · REDIRIGIENDO A TUS ACCESOS...';}
+    if(btn){btn.disabled=true;btn.style.opacity='0.5';btn.style.pointerEvents='none';btn.textContent='OFERTA CADUCADA · REDIRIGIENDO...';}
     window.location.replace(buildRedirectUrl(window.ET_OTO_CONFIG.urlNoGraciasAccesos));
   }
   window.acceptUpsell=function(){
