@@ -123,8 +123,11 @@
     try{deadline=parseInt(localStorage.getItem(OTO_STORAGE_KEY),10);}catch(e){}
     if(isOfferExpired||(deadline&&Date.now()>=deadline)){expireAndRedirect();return;}
     isPurchasing=true;
-    var ghlBtn=document.querySelector('.ghl-one-click-trigger button, .ghl-one-click-trigger a, button.ghl-one-click-trigger, a.ghl-one-click-trigger');
-    if(ghlBtn&&ghlBtn.offsetParent!==null){ghlBtn.click();return;}
+    // Botón nativo one-click de GHL, escondido: se dispara desde nuestro botón aunque esté oculto
+    var sels=['.ghl-one-click-trigger button','.ghl-one-click-trigger a','button.ghl-one-click-trigger','a.ghl-one-click-trigger','[class*="one-click"] button','[class*="one-click"] a','button[class*="one-click"]','a[class*="one-click"]','[data-ghl-one-click]','[id*="one-click"] button'];
+    var ghlBtn=null;
+    for(var i=0;i<sels.length&&!ghlBtn;i++){var c=document.querySelectorAll(sels[i]);for(var j=0;j<c.length;j++){if(!c[j].closest('main')||c[j].getAttribute('onclick')!=='acceptUpsell()'){ghlBtn=c[j];break;}}}
+    if(ghlBtn){ghlBtn.click();return;}
     window.location.href=buildRedirectUrl(window.ET_OTO_CONFIG.urlComprarBump);
   };
   window.declineUpsell=function(){
