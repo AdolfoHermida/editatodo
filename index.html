@@ -2793,6 +2793,8 @@ document.querySelectorAll('.et-reelvivo').forEach(function(t){
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var ENDPOINT='https://services.leadconnectorhq.com/hooks/F4POr5K3Rc86dwwMsvdF/webhook-trigger/59b05090-a60f-44bb-bc6a-9d6e5362c256';
   function cookie(n){var m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)'));return m?decodeURIComponent(m[2]):'';}
+  function etExternalId(){var id=window.__etExternalId||cookie('et_external_id');if(!id){try{id=localStorage.getItem('et_external_id')||sessionStorage.getItem('et_external_id')||'';}catch(e){}}if(!id)id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'et-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);window.__etExternalId=id;try{document.cookie='et_external_id='+encodeURIComponent(id)+'; Max-Age=31536000; Path=/; SameSite=Lax; Secure';localStorage.setItem('et_external_id',id);sessionStorage.setItem('et_external_id',id);}catch(e){}return id;}
+  function etFbc(){var f=cookie('_fbc');if(f)return f;try{f=sessionStorage.getItem('et_fbc')||'';if(f)return f;var c=new URLSearchParams(location.search).get('fbclid')||'';if(!c||c.indexOf('{{')!==-1)return '';f='fb.1.'+Date.now()+'.'+c;sessionStorage.setItem('et_fbc',f);return f;}catch(e){return '';}}
   var orig=window.openCheckoutModal;
   if(orig){window.openCheckoutModal=function(forceBump){
     if(sessionStorage.getItem('et_atc_sent'))return orig(forceBump);
@@ -2800,7 +2802,7 @@ document.querySelectorAll('.et-reelvivo').forEach(function(t){
     var eventId='atc-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
     var params={content_ids:['editatodo-lifetime'],content_type:'product',value:27,currency:'USD'};
     if(window.fbq)fbq('track','AddToCart',params,{eventID:eventId});
-    if(ENDPOINT){var payload=JSON.stringify({email:'eventos-meta@elcirculointimo.com',first_name:'Meta Eventos EditaTodo',event_name:'AddToCart',event_id:eventId,event_time:Math.floor(Date.now()/1000),event_source_url:location.href,action_source:'website',fbp:cookie('_fbp'),fbc:cookie('_fbc'),custom_data:params});
+    if(ENDPOINT){var payload=JSON.stringify({email:'eventos-meta@elcirculointimo.com',first_name:'Meta Eventos EditaTodo',event_name:'AddToCart',event_id:eventId,event_time:Math.floor(Date.now()/1000),event_source_url:location.href,action_source:'website',external_id:etExternalId(),fbp:cookie('_fbp'),fbc:etFbc(),client_user_agent:navigator.userAgent||'',custom_data:params});
       if(navigator.sendBeacon)navigator.sendBeacon(ENDPOINT,new Blob([payload],{type:'application/json'}));
       else fetch(ENDPOINT,{method:'POST',body:payload,keepalive:true,headers:{'Content-Type':'application/json'}});}
     return orig(forceBump);
